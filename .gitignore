@@ -9,3 +9,5 @@ rollback/
 qa/
 .playwright-mcp/
 tsconfig.tsbuildinfo
+
+.vercel
