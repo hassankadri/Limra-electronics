@@ -1,0 +1,305 @@
+.page {
+  --space: clamp(22px, 2vw, 30px);
+  padding: calc(var(--nav) + clamp(50px, 7svh, 102px)) var(--edge) 0;
+}
+.layout {
+  display: grid;
+  grid-template-columns: 42fr 49fr;
+  column-gap: 9%;
+  align-items: start;
+}
+.contact, .form, .page :is(a, input, select, textarea, summary) { scroll-margin-block: calc(var(--nav) + 24px) 40px; }
+.page .contact h1 {
+  font-size: min(5.35vw, 4.7rem);
+  letter-spacing: -.065em;
+  line-height: 1.035;
+  margin-left: -.044em;
+}
+.contact h1 span { display: inline-block; color: var(--blue); }
+.contact > p {
+  font-size: clamp(1.1rem, 1.54vw, 1.42rem);
+  color: var(--mute);
+  font-weight: 550;
+  letter-spacing: -.034em;
+  margin: 1em 0 0;
+  text-wrap: balance;
+}
+.contact address {
+  margin-top: clamp(38px, 4vw, 64px);
+  max-width: 465px;
+  font-style: normal;
+}
+.contact address > :is(a, .call) {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 1.4em 1fr 1.1em;
+  column-gap: .91em;
+  padding-block: 1.1em;
+  border-bottom: 1px solid var(--line);
+  font-size: clamp(1.2rem, 1.6vw, 1.52rem);
+  letter-spacing: -.038em;
+  line-height: 1.28;
+  font-weight: 730;
+}
+.contact address > :is(a, .call):first-child { border-top: 1px solid var(--line); }
+.contact address > .infoRow {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 1.4em 1fr;
+  column-gap: .91em;
+  padding-block: 1.1em;
+  border-bottom: 1px solid var(--line);
+  font-size: clamp(1.2rem, 1.6vw, 1.52rem);
+  letter-spacing: -.038em;
+  line-height: 1.28;
+  font-weight: 730;
+}
+.contact address svg { color: var(--blue); width: 100%; height: auto; }
+.contact small {
+  display: block;
+  color: var(--mute);
+  font-size: clamp(.93rem, 1.1vw, 1.04rem);
+  letter-spacing: -.016em;
+  margin-top: .35em;
+  line-height: 1.4;
+  font-weight: 520;
+}
+.call { position: relative; }
+.call small { display: flex; align-items: center; gap: .55em; flex-wrap: wrap; row-gap: 22px; }
+.call a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-block: -11px;
+  white-space: nowrap;
+}
+.call a:first-child::after { content: ""; position: absolute; inset: 0; }
+.call a:not(:first-child) { position: relative; }
+.form { min-width: 0; }
+.heading, .actions, .details summary, .symptoms > div {
+  display: flex;
+  align-items: center;
+}
+.heading { justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.page .heading h2 {
+  font-size: clamp(2rem, 2.85vw, 2.72rem);
+  letter-spacing: -.052em;
+}
+.heading span, .hint, .symptoms legend span {
+  color: var(--mute);
+  font-size: .9rem;
+  font-weight: 540;
+  letter-spacing: -.017em;
+}
+.guide {
+  font-size: clamp(1.04rem, 1.3vw, 1.16rem);
+  line-height: 1.48;
+  letter-spacing: -.02em;
+  color: #41464e;
+  font-weight: 570;
+  margin: .8em 0 var(--space);
+  text-wrap: pretty;
+}
+.row, .extras { display: grid; gap: 16px; grid-template-columns: 1.32fr 1fr; }
+.form label, .symptoms legend {
+  display: block;
+  min-width: 0;
+  font-size: .98rem;
+  font-weight: 680;
+  letter-spacing: -.022em;
+}
+.select { display: block; position: relative; }
+.select svg, .select img {
+  position: absolute;
+  pointer-events: none;
+  top: 50%;
+  transform: translateY(-50%);
+}
+.select svg { width: 20px; right: 14px; color: var(--blue); }
+.select img { left: 10px; width: 34px; height: 34px; filter: brightness(1.015); }
+.form :where(input:not([type="checkbox"]), select, textarea) {
+  display: block;
+  border: 1px solid #9da3ac;
+  border-radius: 13px;
+  padding: 0 15px;
+  height: 54px;
+  width: 100%;
+  min-width: 0;
+  margin-top: 8px;
+  background: white;
+  font: 550 1rem/1.45 Limra, Arial, sans-serif;
+  color: var(--ink);
+  letter-spacing: -.018em;
+}
+.form select { appearance: none; cursor: pointer; padding-right: 41px; text-overflow: ellipsis; }
+.select img ~ select { padding-left: 52px; font-weight: 650; }
+.form :is(input, textarea)::placeholder, .form select:has(option[value=""]:checked) { color: #656b74; opacity: 1; }
+.form select option { color: var(--ink); }
+.form :is(input:not([type="checkbox"]), select, textarea):focus {
+  outline: 2px solid var(--blue);
+  outline-offset: -1px;
+  border-color: var(--blue);
+  box-shadow: 0 0 0 4px #0066cc14;
+}
+.description { margin-top: var(--space); }
+.form textarea {
+  resize: vertical;
+  padding-block: 13px;
+  height: 100px;
+  min-height: 94px;
+  max-height: 48svh;
+}
+.hint { margin-top: .65em; text-wrap: pretty; }
+.expand { display: grid; grid-template-rows: 0fr; }
+.expand[data-open="true"] { grid-template-rows: 1fr; }
+.expand > div { min-height: 0; overflow: clip; overflow-clip-margin: 7px; }
+.symptoms { min-width: 0; margin-top: var(--space); }
+.symptoms legend span { margin-left: .42em; }
+.symptoms > div { flex-wrap: wrap; gap: 8px; margin-top: .7rem; }
+.symptoms label { position: relative; cursor: pointer; }
+.symptoms input {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.symptoms label span {
+  display: flex;
+  align-items: center;
+  min-height: 40px;
+  padding: .5em 1em;
+  line-height: 1.3;
+  border-radius: 2em;
+  font-size: .92rem;
+  font-weight: 600;
+  border: 1px solid var(--line);
+  letter-spacing: -.018em;
+}
+.symptoms input:focus-visible + span { outline: 2px solid var(--blue); outline-offset: 2px; }
+.symptoms input:checked + span { color: white; background: var(--blue); border-color: var(--blue); }
+.symptoms input:checked + span { padding-inline: 1.46em .54em; }
+.symptoms input:checked + span::before {
+  content: "";
+  position: absolute;
+  left: .61em;
+  width: .35em;
+  height: .66em;
+  border: solid currentColor;
+  border-width: 0 1.7px 1.7px 0;
+  transform: translateY(-10%) rotate(45deg);
+}
+.details { margin-top: 11px; }
+.details summary {
+  width: fit-content;
+  min-height: 44px;
+  gap: .48em;
+  color: var(--blue);
+  font-weight: 650;
+  font-size: .98rem;
+  letter-spacing: -.02em;
+  cursor: pointer;
+  list-style: none;
+}
+.details summary::-webkit-details-marker { display: none; }
+.details summary svg { width: 1.24em; height: 1.24em; flex: none; }
+.details[open] svg { transform: rotate(45deg); }
+.extras { grid-template-columns: 1.26fr 1fr 1fr; padding: 10px 5px 8px; margin-inline: -5px; }
+.actions { gap: 8px 1.38em; flex-wrap: wrap; font-size: 1rem; margin-top: 1.14rem; }
+.actions a:first-child { gap: .5em; }
+.actions svg { width: 1.12em; height: 1.12em; }
+.actions + .hint { margin-top: 1.05rem; font-size: .86rem; }
+.help {
+  display: grid;
+  grid-template-columns: 42fr 49fr;
+  column-gap: 9%;
+  row-gap: 12px;
+  margin-top: clamp(60px, 7vw, 110px);
+  padding-block: clamp(44px, 5.2vw, 86px);
+  border-top: 1px solid var(--line);
+}
+.page .help h2 { font-size: clamp(1.82rem, 2.8vw, 2.55rem); letter-spacing: -.05em; }
+.help p {
+  grid-column: 2;
+  color: var(--mute);
+  font-size: clamp(1.05rem, 1.38vw, 1.27rem);
+  letter-spacing: -.024em;
+  line-height: 1.48;
+  font-weight: 550;
+  text-wrap: pretty;
+}
+@media (max-width: 1170px) {
+  .layout, .help { column-gap: 6%; grid-template-columns: 40fr 54fr; }
+  .row { gap: 12px; grid-template-columns: 1.56fr 1fr; }
+  .actions { column-gap: 1em; font-size: .96rem; }
+  .form input:not([type="checkbox"]) { padding-inline: 12px; }
+}
+@media (max-width: 960px) {
+  .page { padding-top: calc(var(--nav) + 38px); }
+  .layout, .help { display: block; max-width: 680px; margin-inline: auto; }
+  .page .contact h1 { font-size: clamp(2.7rem, 12.15vw, 4rem); }
+  .contact > p { font-size: 1.16rem; margin-top: .75em; }
+  .contact address { max-width: none; margin-top: 1.8rem; }
+  .contact address > :is(a, .call) { padding-block: .95em; }
+  .form { margin-top: 3.35rem; }
+  .help p { margin-top: 14px; }
+  .symptoms label span { min-height: 44px; }
+}
+@media (max-width: 590px) {
+  .page { --space: 20px; padding-top: calc(var(--nav) + 26px); }
+  .contact > p { font-size: 1.11rem; max-width: 28ch; text-wrap: pretty; }
+  .contact address > :is(a, .call) { font-size: 1.2rem; gap: .69em; padding-block: .88em; }
+  .contact small { font-size: .9rem; margin-top: .22em; }
+  .form { margin-top: 2.8rem; }
+  .heading { gap: 6px 10px; }
+  .page .heading h2 { font-size: clamp(1.65rem, 7.5vw, 2rem); }
+  .heading span { font-size: .8rem; }
+  .guide { font-size: 1rem; }
+  .row, .extras { grid-template-columns: 1fr 1fr; gap: 14px; }
+  .row label, .extras label:first-child { grid-column: 1 / -1; }
+  .hint, .symptoms legend span { font-size: .87rem; }
+  .symptoms legend span { display: block; margin: 2px 0 0; }
+  .actions { justify-content: center; gap: 4px 1.6rem; font-size: 1rem; }
+  .actions a:first-child { width: 100%; justify-content: center; }
+  .actions + .hint { text-align: center; margin-top: .36em; text-wrap: balance; }
+}
+@media (max-width: 370px) {
+  .page .contact h1 { font-size: 12.05vw; }
+  .heading span { width: 100%; }
+  .symptoms label span { font-size: .88rem; }
+  .contact address > :is(a, .call) { font-size: 1.1rem; }
+  .call small { gap: 22px .4em; font-size: .86rem; margin-right: -1.55em; }
+  .call > svg:last-child { align-self: start; }
+}
+@media (hover: hover) {
+  .contact address > a:hover, .call a:hover, .details summary:hover { color: var(--blue); }
+  .form :is(input, textarea, select):hover { border-color: var(--blue); }
+  .symptoms label:hover input:not(:checked) + span { border-color: var(--blue); color: var(--blue); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .form :where(input, select, textarea) { transition: border-color .18s, box-shadow .18s; }
+  .contact h1 span, .contact address > :is(a, .call) { animation: settle .5s var(--ease) both; }
+  .contact address > :is(a, .call) { animation-duration: .4s; }
+  .contact address > :is(a, .call):nth-child(2) { animation-delay: 55ms; }
+  .contact address > :is(a, .call):nth-child(3) { animation-delay: 110ms; }
+  .select img, .symptoms { animation: clarify .25s var(--ease); }
+  .expand { transition: grid-template-rows .25s var(--ease); }
+  .symptoms label span { transition: color .18s, border-color .18s, background .18s; }
+  .symptoms input:active + span { transform: scale(.98); }
+  @supports (interpolate-size: allow-keywords) {
+    .details { interpolate-size: allow-keywords; }
+    .details::details-content {
+      height: 0;
+      overflow: clip;
+      transition: height .28s var(--ease), content-visibility .28s allow-discrete;
+    }
+    .details[open]::details-content { height: auto; }
+  }
+  .details svg, .contact svg, .actions svg { transition: transform .24s var(--ease); }
+  .contact address > :is(a, .call):hover svg:first-child { transform: scale(1.06); }
+  .contact address > :is(a, .call):hover svg:last-child, .form .actions a:hover svg { transform: translate(2px,-2px); }
+}
+@keyframes settle { from { transform: translateY(10px); } }
+@keyframes clarify { from { opacity: .5; } }

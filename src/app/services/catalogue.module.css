@@ -1,0 +1,312 @@
+.page {
+  --thumb: clamp(72px, 6.2vw, 96px);
+  --jump: calc(var(--nav) + 52px);
+  --wide: max(5vw, 20px, (100vw - 1240px) / 2);
+}
+.intro, .chapter, .other, .end {
+  margin-inline: var(--wide);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.intro {
+  padding-block: calc(var(--nav) + clamp(38px, 6svh, 88px)) clamp(30px, 5.5svh, 74px);
+}
+.intro > div { width: 46%; }
+.intro h1 {
+  font-size: min(5.58vw, 4.88rem);
+  letter-spacing: -.067em;
+  line-height: 1.01;
+  margin-left: -.04em;
+}
+.intro h1 span, .end h2 span { display: inline-block; color: var(--blue); }
+.intro p, .other p {
+  max-width: 32ch;
+  font-size: clamp(1.08rem, 1.5vw, 1.35rem);
+  line-height: 1.46;
+  font-weight: 550;
+  color: var(--mute);
+  margin-block: 1.35em .32em;
+  text-wrap: pretty;
+}
+.intro a, .links, .other a { font-size: clamp(1.04rem, 1.35vw, 1.25rem); }
+.intro picture { display: block; width: 53.5%; }
+.intro img { width: 100%; height: auto; }
+
+.index {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  position: sticky;
+  top: calc(var(--nav) - var(--thumb));
+  z-index: 4;
+  background: white;
+  padding-inline: var(--wide);
+  scroll-margin-top: calc(var(--nav) + 8px);
+}
+.index a {
+  display: grid;
+  justify-items: center;
+  align-items: center;
+  grid-template-rows: var(--thumb) 52px;
+  font-size: clamp(.78rem, 1.01vw, .94rem);
+  font-weight: 680;
+  letter-spacing: -.033em;
+  scroll-margin-top: var(--nav);
+  touch-action: manipulation;
+}
+.index img {
+  height: 100%;
+  width: auto;
+  max-width: 92%;
+  object-fit: contain;
+  filter: brightness(1.015);
+}
+.index span { position: relative; line-height: 1.25; text-align: center; }
+.index span::after {
+  position: absolute;
+  content: "";
+  inset: auto 0 -9px;
+  height: 2px;
+  background: var(--blue);
+  transform: scaleX(0);
+  transition: transform .25s var(--ease);
+}
+.index [aria-current], .index :focus-visible { color: var(--blue); }
+.index [aria-current] span::after { transform: scaleX(1); }
+.index a:focus-visible { outline-offset: -2px; }
+.index a:focus-visible span { text-decoration: underline; text-underline-offset: .25em; }
+
+.chapter {
+  position: relative;
+  scroll-margin-top: var(--jump);
+  padding-block: clamp(60px, 6.2vw, 104px);
+  flex-direction: row-reverse;
+  min-height: min(42vw, 590px);
+}
+.page .chapter:focus { outline: none; }
+.chapter:nth-of-type(even) { flex-direction: row; }
+.copy { width: 46%; }
+.chapter:nth-of-type(even) .copy { padding-left: 4%; }
+.page .copy h2 {
+  font-size: clamp(1.12rem, 1.6vw, 1.52rem);
+  line-height: 1.32;
+  letter-spacing: -.032em;
+  font-weight: 710;
+  color: var(--blue);
+}
+.copy h2 span {
+  padding-right: .55em;
+  font-weight: 550;
+  font-variant-numeric: tabular-nums;
+}
+.question {
+  margin: .28em 0 .38em -.045em;
+  font-size: clamp(3.3rem, 5.65vw, 5.05rem);
+  font-weight: 770;
+  line-height: 1.035;
+  letter-spacing: -.064em;
+  max-width: 11ch;
+  text-wrap: balance;
+}
+.copy ul {
+  max-width: 38ch;
+  font-size: clamp(1.08rem, 1.45vw, 1.33rem);
+  line-height: 1.65;
+  letter-spacing: -.024em;
+  font-weight: 550;
+  color: var(--mute);
+  text-wrap: balance;
+}
+.copy li { display: inline; }
+.copy li:not(:last-child)::after { content: " · "; white-space: pre; }
+.links { display: flex; margin-top: .85em; align-items: center; gap: 1.4em; }
+.back { display: none; }
+
+.visual { width: 51%; position: relative; }
+.still, .monitor, .model { position: relative; }
+.still { margin: auto; }
+.chapter[id="refrigerator"] { margin-top: 64px; }
+.chapter[id="refrigerator"] .still { width: 79%; aspect-ratio: 626/688; }
+.chapter[id="washing-machine"] .still { width: 81%; aspect-ratio: 627/688; }
+.chapter[id="air-conditioner"] .still { width: 106%; margin-left: -6%; aspect-ratio: 1024/495; }
+.chapter[id="microwave"] .still { width: 93%; aspect-ratio: 620/448; }
+.chapter[id="projector"] .still { aspect-ratio: 1024/363; }
+.chapter[id="air-conditioner"] .copy ul { max-width: 24ch; }
+.chapter[id="air-conditioner"] li { display: block; }
+.chapter[id="air-conditioner"] li::after { content: none; }
+.chapter[id="washing-machine"] ul { max-width: 30ch; }
+.chapter[id="washing-machine"] li:nth-child(2)::after { content: "\A"; }
+.chapter[id="microwave"] .question { max-width: 12ch; }
+.chapter[id="laptop"] .visual { display: flex; align-items: flex-end; width: 54%; margin-left: -2%; }
+.monitor { width: 57%; margin: 0 0 7% -3%; }
+.monitor img { width: 100%; height: auto; }
+.model { width: 49%; aspect-ratio: 4.1/3.3; order: -1; }
+.model img { object-fit: contain; }
+.model canvas { position: absolute; inset: 0; width: 100%; height: 100%; visibility: hidden; }
+.model[data-live] img { visibility: hidden; }
+.model[data-live] canvas { visibility: visible; }
+.model[data-live]::before {
+  content: ""; position: absolute; inset: auto 13% 11%;
+  height: 4%; background: #17253530; filter: blur(10px); border-radius: 50%;
+}
+
+.chapter:is([id="tv"],[id="home-theatre"]) {
+  flex-direction: column;
+  text-align: center;
+  justify-content: center;
+  padding-block: clamp(52px, 5vw, 80px);
+}
+.chapter:is([id="tv"],[id="home-theatre"]) .copy { width: 100%; }
+.chapter:is([id="tv"],[id="home-theatre"]) .question { max-width: none; margin-bottom: .25em; }
+.chapter:is([id="tv"],[id="home-theatre"]) ul { margin: auto; max-width: 65ch; }
+.chapter:is([id="tv"],[id="home-theatre"]) .links { justify-content: center; margin-top: .45em; }
+.chapter[id="tv"] .visual { width: min(85%, 94svh); }
+.chapter[id="tv"] .model { width: 100%; aspect-ratio: 1.55; }
+.chapter[id="tv"] .model[data-live]::before { bottom: 7%; }
+.chapter[id="home-theatre"] .visual { width: min(66%, 72svh); margin-top: 2rem; }
+.chapter[id="home-theatre"] li { white-space: nowrap; }
+.chapter[id="home-theatre"] li:nth-child(3)::after { content: "\A"; }
+@media (min-width: 1101px) {
+  /* Keep the focused link below the mast even after its thumbnail scrolls away. */
+  .index { padding-top: var(--thumb); }
+  .index a { position: relative; grid-template-rows: 52px; scroll-margin-top: 0; }
+  .index img { position: absolute; bottom: 100%; height: var(--thumb); }
+  .chapter:is([id="tv"],[id="home-theatre"]) { padding-top: 3.5vw; }
+  .chapter:is([id="tv"],[id="home-theatre"]) .question { font-size: min(5vw, 4.5rem); }
+  .chapter[id="tv"] ul, .chapter[id="tv"] .links { display: inline-flex; vertical-align: middle; }
+  .chapter[id="tv"] .links { margin: 0 0 0 2em; }
+}
+.array { display: flex; align-items: center; }
+.array img { height: auto; width: 23.535%; }
+.array img:nth-child(2) { width: 52.93%; }
+
+.other { padding-block: clamp(36px, 4.1vw, 68px); border-block: 1px solid var(--line); gap: 1.5em; }
+.page .other h2 { font-size: clamp(1.6rem, 2.4vw, 2.3rem); letter-spacing: -.045em; }
+.other p { margin: .6em 0 0; font-size: clamp(1rem, 1.2vw, 1.14rem); max-width: 52ch; }
+.other a, .end a { flex: none; }
+.end { padding-block: clamp(88px, 11vw, 180px); gap: 24px; }
+.page .end h2 { font-size: min(4.6vw, 4rem); line-height: 1.1; letter-spacing: -.06em; }
+.end a { font-size: clamp(1.08rem, 1.42vw, 1.29rem); gap: .6em; }
+.end svg { width: 1.03em; height: 1.03em; transition: transform .2s var(--ease); }
+
+@media (max-width: 1100px) {
+  .page { --jump: var(--nav); }
+  .intro h1 { font-size: 5.5vw; }
+  .index { position: static; grid-template-columns: repeat(4, 1fr); row-gap: 15px; }
+  .index a { grid-template-rows: var(--thumb) 40px; font-size: .92rem; }
+  .back { display: inline-flex; min-height: 44px; align-items: center; gap: .35em; color: var(--mute); font-size: .85em; }
+  .back svg { width: 1em; height: 1em; }
+  .chapter:nth-of-type(even) .copy { padding-left: 0; }
+  .chapter[id="tv"] .visual { width: 86%; }
+  .chapter[id="home-theatre"] .visual { width: 75%; }
+}
+@media (max-width: 760px) {
+  .page { --thumb: min(16vw, 80px); }
+  .intro, .chapter:nth-of-type(n), .other, .end { flex-direction: column; text-align: center; }
+  .intro { padding-block: calc(var(--nav) + 30px) 28px; gap: 18px; }
+  .intro > div, .chapter:nth-of-type(n) .copy { width: 100%; }
+  .intro h1 { font-size: min(8.65vw, 3.65rem); line-height: 1.055; }
+  .intro h1 br:first-child { display: none; }
+  .intro p { margin: 1em auto 0; font-size: 1rem; }
+  .intro picture { width: min(95%, 50svh, 440px); }
+  .index { padding-inline: max(8px, 3vw); row-gap: 12px; }
+  .index a { font-size: clamp(.74rem, 2.95vw, .92rem); grid-template-rows: var(--thumb) 42px; }
+  .index span { max-width: 11ch; }
+  .chapter:nth-of-type(n) { padding-block: 45px; gap: 16px; }
+  .page .copy h2 { font-size: 1.08rem; }
+  .question, .chapter:is([id="tv"],[id="home-theatre"]) .question {
+    font-size: clamp(2.08rem, 9vw, 3.5rem);
+    margin: .32em 0 .38em;
+    max-width: none;
+  }
+  .chapter:nth-of-type(n) ul { font-size: 1rem; margin-inline: auto; line-height: 1.6; }
+  .links { justify-content: center; margin-top: .5rem; font-size: 1rem; }
+  .chapter:nth-of-type(n) .visual { width: min(100%, 470px); margin: 0; }
+  .chapter[id="home-theatre"] li { display: block; }
+  .chapter[id="home-theatre"] li:nth-child(n)::after { content: none; }
+  .chapter[id="home-theatre"] ul { line-height: 1.45; }
+  .chapter[id="microwave"] .question { max-width: none; }
+  .chapter:is([id="refrigerator"],[id="washing-machine"]) .visual { width: min(88%, 43svh, 390px); }
+  .chapter[id="air-conditioner"] .still { width: 100%; margin: 0; }
+  .chapter[id="home-theatre"] .visual { width: min(88%, 420px); }
+  .chapter[id="projector"] .visual { margin-top: 12px; }
+  .other { gap: 12px; }
+  .end { gap: 28px; }
+  .page .end h2 { font-size: min(7.2vw, 2.75rem); }
+}
+@media (max-width: 365px) {
+  .intro h1 { font-size: 8.4vw; }
+  .index a { font-size: .74rem; }
+  .links { gap: 1em; font-size: .92rem; }
+}
+@media (max-width: 760px) and (max-height: 765px) {
+  .intro { padding-block: calc(var(--nav) + 14px) 16px; gap: 6px; }
+  .intro p { margin-top: .62em; }
+  .intro picture { width: min(93%, 40svh); }
+  .index { row-gap: 8px; }
+}
+
+@media (hover: hover) {
+  .index a:hover, .back:hover { color: var(--blue); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .index img { transition: transform .36s var(--ease); }
+  .index a:is(:hover,:focus-visible) img { transform: translateY(-4px) scale(1.045); }
+  .end a:hover svg { transform: translateX(3px); }
+  .intro img { animation: arrive .85s var(--ease) both; }
+  .intro h1 span { animation: arrive .65s var(--ease) both; }
+  @supports (animation-timeline: view()) {
+    .intro, .chapter, .end { view-timeline-name: --pass; }
+    .intro picture {
+      animation: withdraw linear both;
+      animation-timeline: --pass;
+      animation-range: exit 0% exit 95%;
+    }
+    .chapter .visual, .chapter .question, .end h2 span,
+    .still::after, .monitor::after, .array img, .drum {
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: --pass;
+      animation-range: cover 0% cover 56%;
+    }
+    .chapter .question, .end h2 span {
+      animation-name: typeset;
+      animation-range: cover 0% cover 38%;
+    }
+    .chapter .visual { animation-name: settle; --slide: -5%; }
+    .chapter:nth-of-type(even) .visual { --slide: 5%; }
+    .chapter:is([id="tv"],[id="home-theatre"]) .visual { --slide: 0%; }
+    .chapter[id="air-conditioner"] .visual { animation-name: cool; }
+    .array img:first-child { animation-name: spread; --out: -46%; }
+    .array img:last-child { animation-name: spread; --out: 46%; }
+    .still::after, .monitor::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-color: #09192b;
+      animation-name: illuminate;
+      animation-range: cover 5% cover 44%;
+    }
+    .chapter[id="refrigerator"] .still::after { mask-image: radial-gradient(ellipse 17% 36% at 56% 34%, #000 40%, transparent 84%); }
+    .chapter[id="microwave"] .still::after { clip-path: polygon(23% 25%,73% 24%,73% 66%,23% 68%); }
+    .chapter[id="projector"] .still::after { mask-image: radial-gradient(ellipse 10% 30% at 52.5% 52%, #000 55%, transparent); }
+    .monitor::after { clip-path: inset(7.5% 28.5% 43% 3.4%); }
+    .chapter:is([id="washing-machine"],[id="air-conditioner"]) .still::after { content: none; }
+    .drum {
+      position: absolute;
+      inset: 0;
+      background: url("/catalogue/washing-machine.webp") center/cover;
+      mask-image: radial-gradient(ellipse 13% 15% at 46% 43%, black 55%, transparent);
+      transform-origin: 46% 43%;
+      animation-name: spin;
+    }
+  }
+}
+@keyframes arrive { from { transform: translateY(18px) scale(.97); } }
+@keyframes withdraw { to { transform: translateY(8%) scale(.94); } }
+@keyframes typeset { from { transform: translateY(.21em) scale(.982); } }
+@keyframes settle { from { transform: translate(var(--slide), 6%) scale(.92); } }
+@keyframes cool { from { transform: translate(2%, -10%) scale(.94); } }
+@keyframes illuminate { from { opacity: .68; } to { opacity: 0; } }
+@keyframes spread { from { transform: translateX(0); } to { transform: translateX(var(--out)); } }
+@keyframes spin { from { transform: rotate(-105deg); } }

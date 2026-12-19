@@ -1,0 +1,163 @@
+@import "tailwindcss";
+
+/* Tokens mirror design-tokens/DESIGN.md (validated with designmd lint).
+   -deep / -on-dark values are shades of the DESIGN.md primaries for
+   hover states and dark-surface secondary text. */
+@theme {
+  --color-primary: #0b1d33;
+  --color-primary-deep: #060f1e;
+  --color-secondary: #42526b;
+  --color-secondary-on-dark: #a9bad2;
+  --color-accent: #2456e6;
+  --color-accent-deep: #1b44b8;
+  --color-neutral: #f7f5f0;
+  --color-surface: #ffffff;
+  --color-muted: #e8ebef;
+  --color-line: #d9dee6;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-instrument), Georgia, serif;
+  --font-mono: var(--font-jbmono), ui-monospace, SFMono-Regular, monospace;
+
+  --radius-sm: 4px;
+  --radius-md: 10px;
+  --radius-lg: 20px;
+
+  --ease-snappy: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-neutral);
+    color: var(--color-primary);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background-color: var(--color-accent);
+    color: #ffffff;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* View transition — directional horizontal page travel (MOTION.md §1) */
+html {
+  --enter: 100%;
+  --exit: -100%;
+  --travel: 520ms;
+}
+
+html[data-dir="reverse"] {
+  --enter: -100%;
+  --exit: 100%;
+}
+
+::view-transition-group(root),
+::view-transition-group(mast),
+::view-transition-new(mast) {
+  animation: none;
+}
+
+::view-transition-old(mast) {
+  display: none;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  mix-blend-mode: normal;
+  animation: depart var(--travel) cubic-bezier(0.65, 0, 0.25, 1) both;
+}
+
+::view-transition-new(root) {
+  animation-name: arrive;
+}
+
+@keyframes depart {
+  to {
+    transform: translateX(var(--exit));
+  }
+}
+
+@keyframes arrive {
+  from {
+    transform: translateX(var(--enter));
+  }
+}
+
+@media (max-width: 767px) {
+  html {
+    --travel: 380ms;
+  }
+}
+
+/* Keep the shared header stationary during page travel. */
+header[data-view-transition-name="mast"] {
+  view-transition-name: mast;
+}
+
+header[data-view-transition-name="mast"] :focus-visible {
+  outline-color: var(--color-accent);
+}
+
+/* Hash targets clear the fixed mast (bar + 16px). */
+#appliances {
+  scroll-margin-top: 96px;
+}
+
+@keyframes scroll-dot {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(320%);
+    opacity: 0;
+  }
+}
+
+.scroll-dot {
+  animation: scroll-dot 1.9s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-dot {
+    animation: none;
+  }
+}
+
+/* Keep root group clipped to viewport during travel */
+main#main {
+  contain: paint;
+}
+
+/* Pointer events pass through ::view-transition pseudo elements so real controls stay reachable */
+::view-transition {
+  pointer-events: none;
+}

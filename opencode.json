@@ -1,0 +1,28 @@
+{
+  "mcp": {
+    "servers": {
+      "context7": {
+        "type": "remote",
+        "url": "https://mcp.context7.com/mcp"
+      },
+      "playwright": {
+        "type": "local",
+        "command": [
+          "npx",
+          "@playwright/mcp@latest"
+        ]
+      },
+      "shadcn": {
+        "type": "local",
+        "command": [
+          "npx",
+          "shadcn@latest",
+          "mcp"
+        ]
+      }
+    }
+  },
+  "plugins": [
+    "C:\\Users\\AMAAN\\.config\\opencode\\node_modules\\superpowers"
+  ]
+}
